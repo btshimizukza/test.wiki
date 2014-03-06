@@ -1,1 +1,1 @@
-* hoge
+sidebar
