@@ -11,7 +11,7 @@ Migration procedure is as follows.
 * [Step1] : Common Libraries and dependency Libraries updates.**(Require)**
 * [Step2] : Changed specification of `<t:messagesPanel>` Apply. (Optional)
 * [Step3] : Changed specification of `<t:pagination>` and `f:query` Apply. (Optional)
-
+* [and more ...] coming soon...
 
 ### [Step1] : Common Libraries and dependency Libraries updates
 
@@ -45,5 +45,9 @@ coming soon...
 coming soon...
 
 ### [Step3] : Changed specification of `<t:pagination>` and `f:query` Apply
+
+coming soon...
+
+### [and more...]
 
 coming soon...
