@@ -4,7 +4,7 @@ This page provides information when upgrading to newer versions of the TERASOLUN
 ## Currently supported generations: 1.0.x
 * 1.0.1.RELEASE (Latest version)
 
-## Migrating to 1.0.1.RELEASE from 1.0.0.RELEASE
+## Migrating to 1.0.1 from 1.0.0
 
 ### [Step0] Overview of migrate procedure
 Migration procedure is as follows.
