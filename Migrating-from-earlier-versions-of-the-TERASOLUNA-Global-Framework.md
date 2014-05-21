@@ -10,7 +10,7 @@ This page provides information when upgrading to newer versions of the TERASOLUN
 Migration procedure is as follows.
 * [Step1] Libraries updates.**(Require)**
 * [Step2] Changed spec of `<t:messagesPanel>` Apply. (Optional)
-* [Step3] Changed spec of `<t:pagination>` and `f:query` Apply. (Optional)
+* [Step3] Changed spec of `<t:pagination>` Apply. (Optional)
 * [and more ...] coming soon...
 
 ### [Step1] Libraries updates
@@ -44,7 +44,7 @@ coming soon...
 
 coming soon...
 
-### [Step3] Changed spec of `<t:pagination>` and `f:query(Object)` Apply
+### [Step3] Changed spec of `<t:pagination>` Apply
 
 coming soon...
 
