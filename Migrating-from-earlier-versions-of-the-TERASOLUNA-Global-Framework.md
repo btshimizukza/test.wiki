@@ -6,7 +6,7 @@ This page provides information when upgrading to newer versions of the TERASOLUN
 
 ## Migrating to 1.0.1.RELEASE from 1.0.0.RELEASE
 
-### Overview of migrate procedure
+### [Step0] Overview of migrate procedure
 Migration procedure is as follows.
 * [Step1] Common Libraries and dependency Libraries updates.**(Require)**
 * [Step2] Changed specification of `<t:messagesPanel>` Apply. (Optional)
