@@ -8,7 +8,7 @@ This page provides information when upgrading to newer versions of the TERASOLUN
 
 ### [Step0] Overview of migrate procedure
 Migrating procedure is as follows.
-* [Step1] Libraries update.**(Require)**
+* [[Step1] Libraries update.](#step1-libraries-update)**(Require)**
 * [Step2] Changed spec of `<t:messagesPanel>` apply. (If necessary)
 * [Step3] Changed spec of `<t:pagination>` apply. (If necessary)
 * [and more ...] coming soon...
