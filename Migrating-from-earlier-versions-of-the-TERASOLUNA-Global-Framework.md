@@ -9,8 +9,8 @@ This page provides information when upgrading to newer versions of the TERASOLUN
 ### [Step0] Overview of migrate procedure
 Migration procedure is as follows.
 * [Step1] Libraries updates.**(Require)**
-* [Step2] Changed spec of `<t:messagesPanel>` Apply. (Optional)
-* [Step3] Changed spec of `<t:pagination>` Apply. (Optional)
+* [Step2] Changed spec of `<t:messagesPanel>` apply. (Optional)
+* [Step3] Changed spec of `<t:pagination>` apply. (Optional)
 * [and more ...] coming soon...
 
 ### [Step1] Libraries updates
@@ -47,11 +47,11 @@ This update procedure for eclipse WTP project that download from [terasoluna-gfw
 
 coming soon...
 
-### [Step2] Changed spec of `<t:messagesPanel>` Apply
+### [Step2] Changed spec of `<t:messagesPanel>` apply
 
 coming soon...
 
-### [Step3] Changed spec of `<t:pagination>` Apply
+### [Step3] Changed spec of `<t:pagination>` apply
 
 coming soon...
 
