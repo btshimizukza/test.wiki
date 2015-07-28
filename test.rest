@@ -1,62 +1,63 @@
-5.0.0から5.0.1への移行ガイド
+Migrating from 5.0.0 to 5.0.1
 ================================================================================
 
 .. only:: html
 
- .. contents:: 目次
+ .. contents:: Table of contents
     :depth: 2
     :local:
 
-5.0.1での主な変更点
+Main changes in 5.0.1
 --------------------------------------------------------------------------------
 
-5.0.1での主な変更点は以下の通りです。
+Main changes in version 5.0.1 are following.
 
-* Spring Frameworkを4.1.7へ更新
-* JSTLを1.2.5へ更新
-* Spring IO Platformを1.1.3へ更新
-* バグ修正するために共通ライブラリの一部仕様を変更
-* ブランクプロジェクトの改善
+* Updated the Spring Framework to 4.1.7
+* Updated the JSTL to 1.2.5
+* Updated the Spring IO Platform to 1.1.3
+* Changed some specifications in common library according to fixing bugs
+* Improved blank projects
 
-Spring Frameworkを4.1.7へ更新
+Updated the Spring Framework to 4.1.7
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-5.0.1から、セキュリティ脆弱性を解決するためにSpring Frameworkを4.1.7.RELEASEへ更新しました。
+From version 5.0.1, the Spring Framework has been updated to 4.1.7.RELEASE for resolving the security vulnerability.
 
 * [\ `CVE-2015-3192 <http://pivotal.io/security/cve-2015-3192>`_\ ] DoS Attack with XML Input (`SPR-13136 <https://jira.spring.io/browse/SPR-13136>`_\)
 
 
-JSTLを1.2.5へ更新
+Updated the JSTL to 1.2.5
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-5.0.1から、セキュリティ脆弱性を解決するために JSTLを1.2.5へ更新しました。
+From version 5.0.1, the JSTL has been updated to 1.2.5 for resolving the security vulnerability.
 
 * [\ `CVE-2015-0254 <http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2015-0254>`_\ ] XXE and RCE via XSL extension in JSTL XML tags
 
 
-Spring IO Platformを1.1.3へ更新
+Updated the Spring IO Platform to 1.1.3
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-5.0.1から、Spring IO Platformを1.1.3.RELEASEへ更新しました。
-この更新は、上の2つのセキュリティ脆弱性を解決するために行い、結果として以下のライブラリも更新しました。
+From version 5.0.1, the Spring IO Platform has been updated to 1.1.3.RELEASE.
+This update is for resolving two security vulnerabilities of the above.
+As a result, following libraries has been updated.
 
-* Spring Securityを3.2.7.RELEASEへ更新
-* Spring Data Commonsを1.9.3.RELEASEへ更新
-* Spring Data JPAを1.7.3.RELEASEへ更新
-* AspectJを1.8.6へ更新
-* Jacksonを2.4.6へ更新
-* Logbackを1.1.3へ更新
-* SLF4Jを1.7.12へ更新
-* Hibernate ORMを4.3.10.Finalへ更新
+* Updated the Spring Security to 3.2.7.RELEASE
+* Updated the Spring Data Commons to 1.9.3.RELEASE
+* Updated the Spring Data JPA to 1.7.3.RELEASE
+* Updated the AspectJ to 1.8.6
+* Updated the Jackson to 2.4.6
+* Updated the Logback to 1.1.3
+* Updated the SLF4J to 1.7.12
+* Updated the Hibernate ORM to 4.3.10.Final
 
-バグ修正するために共通ライブラリの一部仕様を変更
+Changed some specifications in common library according to fixing bugs
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-5.0.0.RELEASEの以下のバグを修正するために、5.0.1から、共通ライブラリ内の一部の仕様を変更しました。
+From version 5.0.1, some specifications in common library have been changed according to fixing the following bugs in 5.0.0.RELEASE.
 
 * [\ `#285 <https://github.com/terasolunaorg/terasoluna-gfw/issues/285>`_\ ] There are cases that cannot access Code List from the jsp
 * [\ `#297 <https://github.com/terasolunaorg/terasoluna-gfw/issues/297>`_\ ] f:query throws ConverterNotFoundException when the target object contains nested field
 
 
-ブランクプロジェクトの改善
+Improved blank projects
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-5.0.1から、ブランクプロジェクトの一部の設定ファイルを改善しました。
+From version 5.0.1, some setting files in blank projects have been improved.
 
 * [\ `multi#126 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/126>`_\ ] [\ `single#99 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/99>`_\ ] Use property to resolve a log output directory in logback.xml
 * [\ `single#105 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/105>`_\ ] ``logback.xml`` is different between terasoluna-gfw-web-multi-blank and terasoluna-gfw-web-blank
@@ -64,85 +65,86 @@ Spring IO Platformを1.1.3へ更新
 * [\ `multi#131 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/131>`_\ ] Specify UTF-8 as default encoding to ``<jdbc:script >``
 
 
-5.0.0から5.0.1への移行手順
+Migration procedures from 5.0.0 to 5.0.1
 --------------------------------------------------------------------------------
 
-移行手順は、以下の通りです。
+Migration procedures are as follows.
 
- .. note:: **凡例**
+ .. note:: **Legend**
 
-    | **Required** : 手順の適用は必須
-    | **Required by case** : 手順の適用は条件付きで必須
-    | **Optional** : 手順の適用を推奨 (必要に応じて手順の適用を実施)
-    | **-** : 手順の適用は必要なし
+    | **Required** : This procedure is mandatory.
+    | **Required by case** : This procedure is mandatory, if conditions match.
+    | **Optional** : This procedure is recommended. Perform it if you feel the need.
+    | **-** : This procedure is not required.
 
-**[全般]**
+**[General]**
 
 .. tabularcolumns:: |p{0.10\linewidth}|p{0.30\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|
 .. list-table::
     :header-rows: 1
     :widths: 10 45 15 15 15
 
-    * - ステップ
-      - 手順
+    * - Step
+      - Procedure
       - MavenMultiple Projects
       - MavenSingle Project
       - EclipseWTP Project
     * - 1.
-      - 依存ライブラリを更新
+      - Update dependency libraries
       - **Required**
       - **Required**
       - **Required**
 
 
-**[ブランクプロジェクトの改善]**
+**[Improving Blank project]**
 
 .. tabularcolumns:: |p{0.10\linewidth}|p{0.30\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|
 .. list-table::
     :header-rows: 1
     :widths: 10 45 15 15 15
 
-    * - ステップ
-      - 手順
+    * - Step
+      - Procedure
       - MavenMultiple Projects
       - MavenSingle Project
       - EclipseWTP Project
     * - 2.
-      - ログ出力ディレクトリ設定の改善を適用
+      - Apply improving of log output directory settings
       - Optional
       - Optional
       - Optional
     * - 3.
-      - いくつかのログ設定の修正を適用
+      - Apply fixes of some log settings
       - \-
       - Optional
       - Optional
     * - 4.
-      - トップページへ戻るためのURLの修正を適用
+      - Apply fixes of URL for back to top page
       - **Required by case**
       - \-
       - \-
     * - 5.
-      - ``<jdbc:script>`` の文字コード設定の改善を適用
+      - Apply improving of character encoding setting of ``<jdbc:script>``
       - Optional
       - \-
       - \-
 
 
-[Step 1] 依存ライブラリを更新
+[Step 1] Update dependency libraries
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ライブラリを更新してください。
+Update TERASOLUNA Server Framework for Java (5.x) Common Library and dependency libraries.
+
 
 .. tabularcolumns:: |p{0.35\linewidth}|p{0.25\linewidth}|p{0.25\linewidth}|p{0.15\linewidth}|
 .. list-table::
     :header-rows: 1
     :widths: 35 25 25 15
 
-    * - ライブラリ名
-      - 更新前バージョン
-      - 更新後バージョン
-      - 備考
+    * - Library Name
+      - From version
+      - To version
+      - Remarks
     * - TERASOLUNA Server Framework for Java (5.x) Common Library
       - 5.0.0.RELEASE
       - **5.0.1.RELEASE**
@@ -191,16 +193,16 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
 
 **[Procedure's required cases]**
 
-この手順の適用は必須です。
-この更新を適用すると、二つのセキュリティ脆弱性と共通ライブラリのバグが解決されます。
+This procedure is required.
+With this update, two security vulnerabilities and common library's bug fixes has been resolved.
 
-[Step 1-1] Maven Multiple Projectsを利用している場合
+[Step 1-1] Using Maven Multiple Projects
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 
-この更新手順は、`mvn archetype <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank>`_
-を使用して作成したプロジェクト向けです。
+This update procedure is for the projects which are generated by using
+`mvn archetype <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank>`_.
 
-親プロジェクトのpomファイルを更新してください。
+Update pom file in your parent project.
 (``$YOUR_MULTIPLE_PROJECT_ROOT/pom.xml``)
 
 .. code-block:: xml
@@ -209,18 +211,19 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
     <parent>
         <groupId>org.terasoluna.gfw</groupId>
         <artifactId>terasoluna-gfw-parent</artifactId>
-        <version>5.0.1.RELEASE</version> <!-- ### 編集が必要 ### -->
+        <version>5.0.1.RELEASE</version> <!-- ### Need to edit ### -->
     </parent>
     <!-- omitted -->
 
-[Step 1-2] Maven Single Projectを利用している場合
+[Step 1-2] Using Maven Single Project
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 
-この更新手順は、`mvn archetype <https://github.com/terasolunaorg/terasoluna-gfw-web-blank>`_
-を使用して作成したプロジェクト、又は `release site <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/releases/>`_
-からダウンロードしたプロジェクト向けです。
+This update procedure is for projects that are generated by using
+`mvn archetype <https://github.com/terasolunaorg/terasoluna-gfw-web-blank>`_
+or downloaded from the `release
+site <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/releases/>`_.
 
-プロジェクトのpomファイルを更新してください。 (``$YOUR_SINGLE_PROJECT/pom.xml``)
+Update pom file in your project. (``$YOUR_SINGLE_PROJECT/pom.xml``)
 
 .. code-block:: xml
 
@@ -228,34 +231,33 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
     <parent>
         <groupId>org.terasoluna.gfw</groupId>
         <artifactId>terasoluna-gfw-parent</artifactId>
-        <version>5.0.1.RELEASE</version> <!-- ### 編集が必要 ### -->
+        <version>5.0.1.RELEASE</version> <!-- ### Need to edit ### -->
     </parent>
     <!-- omitted -->
 
-[Step 1-3] Eclipse WTP Projectを利用している場合
+[Step 1-3] Using Eclipse WTP Project
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 
-この更新手順は、`release site <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/releases/>`_
-からダウンロードしたEclipse WTPプロジェクト向けです。
+This update procedure is for Eclipse WTP project which is downloaded
+from the `release site <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/releases/>`_.
 
-更新手順は、`Eclipse WTP Project使用時のライブラリ更新 <#eclipse-wtp-project%E4%BD%BF%E7%94%A8%E6%99%82%E3%81%AE%E3%83%A9%E3%82%A4%E3%83%96%E3%83%A9%E3%83%AA%E6%9B%B4%E6%96%B0>`_ を参照してください。
+For update procedures, refer to `Update libraries for using Eclipse WTP Project <#update-libraries-for-using-eclipse-wtp-project>`_ .
 
 
-[Step 2] ログ出力ディレクトリ設定の改善を適用
+[Step 2] Apply improving of log output directory settings
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-5.0.1から、ログ出力ディレクトリの設定にプレースフォルダーを使用するように改善されました。
-詳細な情報は、`GitHub multi#126 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/126>`_ 又は `GitHub single#99 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/99>`_ を参照してください。
-この改善を適用すると、ログ出力ディレクトリはJavaシステムプロパティ(``-D<name>=<value>``)を使って指定することができます。
+From version 5.0.1, a log output directory setting has been improved to use a placeholder.
+For the information, refer to the `GitHub multi#126 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/126>`_ or `GitHub single#99 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/99>`_ .
+With this improving, log output directory can be specified using Java System property(``-D<name>=<value>``).
 
-**[手順が必要なケース]**
+**[Procedure's required cases]**
 
-この手順の適用は任意です。
-必要に応じて、次の修正を行ってください。
+This procedure is optional. Perform next modification, if feel the need.
 
 
-**[修正方法]**
+**[Modification method]**
 
-以下のいずれかのファイルにて、プレースフォルダー(``${app.log.dir:-log}``)を使うように修正してください。
+Modify to use a placeholder(``${app.log.dir:-log}``) at one of the following files.
 
 * ``$YOUR_MULTIPLE_PROJECT_ROOT/xxx-env/src/main/resources/logback.xml``
 * ``$YOUR_SINGLE_PROJECT/src/main/resources/logback.xml``
@@ -263,56 +265,56 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
 
 .. code-block:: xml
 
-    <file>${app.log.dir:-log}/projectName-application.log</file> <!-- ### 編集が必要 ### -->
+    <file>${app.log.dir:-log}/projectName-application.log</file> <!-- ### Need to edit ### -->
 
-**[参考]**
+**[For reference]**
 
-5.0.0におけるデフォルト設定は以下の通りです。
+In version 5.0.0, default setting is as follows.
 
 .. code-block:: xml
 
     <file>log/projectName-application.log</file>
 
 
-[Step 3] いくつかのログ設定の修正を適用
+[Step 3] Apply fixes of some log settings
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-5.0.1から、ブランクプロジェクトの3つのログ設定が変更されました。
-詳細な情報は、`GitHub single#105 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/105>`_ を参照してください。
-
-**[手順が必要なケース]**
-
-この手順の適用は任意です。
-必要に応じて、次の修正を行ってください。
+From version 5.0.1, three log settings of the single blank project has been changed.
+For the information, refer to the `GitHub single#105 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/105>`_ .
 
 
-**[修正方法]**
+**[Procedure's required cases]**
 
-以下のいずれかのファイルにて、設定値を修正してください。
+This procedure is optional. Perform next modification, if feel the need.
+
+
+**[Modification method]**
+
+Modify settings at one of the following files.
 
 * ``$YOUR_SINGLE_PROJECT/src/main/resources/logback.xml``
 * ``$YOUR_ECLIPSE_WTP_PROJECT/src/main/resources/logback.xml``
 
-3つの変更点は以下の通りです。
+Three changes are as follows.
 
-1. ``<!DOCTYPE logback>`` から ``<?xml version="1.0" encoding="UTF-8"?>`` へ置き換え
-2. ``"org.terasoluna.gfw"`` のログレベルを ``"debug"`` から ``"info"`` へ変更
-3. ``"jdbc.resultsettable"`` のログ定義を追加
+1. Replace to ``<?xml version="1.0" encoding="UTF-8"?>`` instead of ``<!DOCTYPE logback>``
+2. Change the logger level of ``"org.terasoluna.gfw"`` to ``"info"`` instead of ``"debug"``
+3. Add the logger settings for ``"jdbc.resultsettable"``
 
 .. code-block:: xml
 
-    <?xml version="1.0" encoding="UTF-8"?> <!-- ### 置き換えが必要 ### -->
+    <?xml version="1.0" encoding="UTF-8"?> <!-- ### Need to replace ### -->
     <configuration>
 
         <!-- ... -->
 
         <logger name="org.terasoluna.gfw">
-            <level value="info" /> <!-- ### 編集が必要 ### -->
+            <level value="info" /> <!-- ### Need to edit ### -->
         </logger>
 
         <!-- ... -->
 
         <!-- only for development -->
-        <logger name="jdbc.resultsettable"> <!-- ### 追加が必要 ### -->
+        <logger name="jdbc.resultsettable"> <!-- ### Need to add ### -->
             <level value="debug" />
         </logger>
 
@@ -320,9 +322,9 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
 
     </configuration>
 
-**[参考]**
+**[For reference]**
 
-5.0.0におけるデフォルト設定は以下の通りです。
+In version 5.0.0, default setting is as follows.
 
 .. code-block:: xml
 
@@ -340,59 +342,58 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
     </configuration>
 
 
-[Step 4] トップページへ戻るためのURLの修正を適用
+[Step 4] Apply fixes of URL for back to top page
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-5.0.1から、トップページへ戻るためのURLが改善されました。
-詳細な情報は、`GitHub multi#110 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/110>`_ を参照してください.
+From version 5.0.1, the URL for back to top page has been improved.
+For the information, refer to the `GitHub multi#110 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/110>`_ .
 
-**[手順が必要なケース]**
+**[Procedure's required cases]**
 
-以下のケースに一致する場合は、次の修正を適用してください。
+If the following case is matched, apply next modification.
 
-* アプリケーションをルートコンテキスト(``"/"``)へデプロイする場合
+* If deploy to the root context(``"/"``)
 
 
-**[修正方法]**
+**[Modification method]**
 
-以下のファイルにて、``${pageContext.request.contextPath}`` の後に ``"/"`` 文字を追加してください。
+Add the ``"/"`` character after ``${pageContext.request.contextPath}`` at the following file.
 
 * ``$YOUR_MULTIPLE_PROJECT_ROOT/xxx-web/src/main/webapp/WEB-INF/views/layout/header.jsp``
 
 \
 
- .. note:: 対象ファイルについて
+ .. note:: About target file
 
-    同じような実装が行われているJSPファイルが対象ファイルになります。
+    JSP files that has same implementation are target file.
 
 
 .. code-block:: jsp
 
-    <a href="${pageContext.request.contextPath}/">projectName</a> <%-- ### 編集が必要 ### --%>
+    <a href="${pageContext.request.contextPath}/">projectName</a> <%-- ### Need to edit ### --%>
 
 
-**[参考]**
+**[For reference]**
 
-5.0.0におけるデフォルト実装は以下の通りです。
+In version 5.0.0, default implementation is as follows.
 
 .. code-block:: jsp
 
     <a href="${pageContext.request.contextPath}">projectName</a>
 
 
-[Step 5] ``<jdbc:script>`` の文字コード設定の改善を適用
+[Step 5] Apply improving of character encoding setting of ``<jdbc:script>``
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-5.0.1から、``<jdbc:script>`` の文字コード設定が改善されました。
-詳細な情報は、`GitHub multi#131 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/131>`_ を参照してください。
+From version 5.0.1, the character encoding setting of ``<jdbc:script>`` has been improved.
+For the information, refer to the `GitHub multi#131 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/131>`_ .
 
-**[手順が必要なケース]**
+**[Procedure's required cases]**
 
-この手順の適用は任意です。
-必要に応じて、次の修正を行ってください。
+This procedure is optional. Perform next modification, if feel the need.
 
 
-**[修正方法]**
+**[Modification method]**
 
-以下のファイルに文字コードの設定(``encoding="UTF-8"``)を追加してください。
+Add the character encoding setting(``encoding="UTF-8"``) at the following file.
 
 * ``$YOUR_MULTIPLE_PROJECT_ROOT/xxx-env/src//main/resources/META-INF/spring/xxx-env.xml``
 
@@ -400,13 +401,13 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
 
     <jdbc:initialize-database data-source="dataSource"
         ignore-failures="ALL">
-        <jdbc:script location="classpath:/database/${database}-schema.sql" encoding="UTF-8" /> <!-- ### 編集が必要 ### -->
-        <jdbc:script location="classpath:/database/${database}-dataload.sql" encoding="UTF-8" /> <!-- ### 編集が必要 ### -->
+        <jdbc:script location="classpath:/database/${database}-schema.sql" encoding="UTF-8" /> <!-- ### Need to edit ### -->
+        <jdbc:script location="classpath:/database/${database}-dataload.sql" encoding="UTF-8" /> <!-- ### Need to edit ### -->
     </jdbc:initialize-database>
 
-**[参考]**
+**[For reference]**
 
-5.0.0におけるデフォルト設定は以下の通りです。
+In version 5.0.0, default setting is as follows.
 
 .. code-block:: jsp
 
@@ -418,47 +419,47 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
 
 |
 
-5.0.1用のAppendix
+Appendix for 5.0.1
 --------------------------------------------------------------------------------
 
-Eclipse WTP Project使用時のライブラリ更新
+Update libraries for using Eclipse WTP Project
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-この更新手順は、`release site <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/releases/>`_
-からダウンロードしたEclipse WTPプロジェクト向けです。
+This update procedure is for Eclipse WTP project which is downloaded
+from the `release site <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/releases/>`_.
 
- .. note:: **凡例**
+ .. note:: **Legend**
 
-    | **[テーブルヘッダ]**
+    | **[Table Header]**
 
-    | **Non** : O/R Mapperに非依存のブランクプロジェクト
-    | **MB3** : MyBatis3用のブランクプロジェクト
-    | **JPA** : JPA用のブランクプロジェクト
+    | **Non** : Blank project for none O/R Mapper
+    | **MB3** : Blank project for MyBatis 3
+    | **JPA** : Blank project for JPA
 
-    | **[備考欄]**
+    | **[Marks]**
 
-    | \* : オペレーション対象
+    | \* : target for operations
 
 [Step 1]
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-`Eclipse WTP Project of 5.0.1.RELEASE <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/releases/tag/5.0.1.RELEASE>`_ をダウンロードしてください。
+Download the `Eclipse WTP Project of 5.0.1.RELEASE <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/releases/tag/5.0.1.RELEASE>`_.
 
 [Step 2]
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-Eclipseが起動している場合、Eclipseを終了します。
+If Eclipse is running, stop the Eclipse.
 
 [Step 3]
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-``$YOUR_ECLIPSE_WTP_PROJECT/src/main/webapp/WEB-INF/lib`` のjarファイルを更新(削除して追加)してください。
+Update(delete and add) jar files in ``$YOUR_ECLIPSE_WTP_PROJECT/src/main/webapp/WEB-INF/lib``.
 
 .. tabularcolumns:: |p{0.25\linewidth}|p{0.30\linewidth}|p{0.30\linewidth}|p{0.05\linewidth}|p{0.05\linewidth}|p{0.05\linewidth}|
 .. list-table::
     :header-rows: 1
     :widths: 25 30 30 5 5 5
 
-    * - ライブラリ名
-      - 削除ファイル
-      - 追加ファイル
+    * - Library Name
+      - Delete File
+      - Add File
       - Non
       - MB3
       - JPA
@@ -717,16 +718,16 @@ Eclipseが起動している場合、Eclipseを終了します。
 
 [Step 4]
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-``$YOUR_ECLIPSE_WTP_PROJECT/src/main/webapp/WEB-INF/libsrc`` のソース格納用jarファイルを更新(削除して追加)してください。
+Update(delete and add) source jar files in ``$YOUR_ECLIPSE_WTP_PROJECT/src/main/webapp/WEB-INF/libsrc``.
 
 .. tabularcolumns:: |p{0.25\linewidth}|p{0.30\linewidth}|p{0.30\linewidth}|p{0.05\linewidth}|p{0.05\linewidth}|p{0.05\linewidth}|
 .. list-table::
     :header-rows: 1
     :widths: 25 30 30 5 5 5
 
-    * - ライブラリ名
-      - 削除ファイル
-      - 追加ファイル
+    * - Library Name
+      - Delete File
+      - Add File
       - Non
       - MB3
       - JPA
@@ -985,8 +986,7 @@ Eclipseが起動している場合、Eclipseを終了します。
 
 [Step 5]
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-
-置換文字列を使用して、参照ライブラリを更新してください。
+Update the referenced libraries in all of the following files, using replace string.
 
 *  ``$YOUR_ECLIPSE_WTP_PROJECT/.classpath``
 *  ``$YOUR_ECLIPSE_WTP_PROJECT/build.xml``
@@ -996,9 +996,9 @@ Eclipseが起動している場合、Eclipseを終了します。
     :header-rows: 1
     :widths: 25 30 30 5 5 5
 
-    * - ライブラリ名
-      - 置換対象文字
-      - 置換文字
+    * - Library Name
+      - Before
+      - After
       - Non
       - MB3
       - JPA
@@ -1209,8 +1209,7 @@ Eclipseが起動している場合、Eclipseを終了します。
 
 [Step 6]
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-
-Eclipse WTPプロジェクトの設定から参照ライブラリ(以下のjarファイル)を削除してください。
+Delete referenced libraries(following jar files) from the settings of Eclipse WTP project.
 
 * ``$YOUR_ECLIPSE_WTP_PROJECT/.classpath``
 * ``$YOUR_ECLIPSE_WTP_PROJECT/build.xml``
@@ -1220,8 +1219,8 @@ Eclipse WTPプロジェクトの設定から参照ライブラリ(以下のjar�
     :header-rows: 1
     :widths: 30 55 5 5 5
 
-    * - ライブラリ名
-      - 削除対象jarファイルのプレフィックス
+    * - Library Name
+      - Prefix jar file
       - Non
       - MB3
       - JPA
@@ -1231,13 +1230,13 @@ Eclipse WTPプロジェクトの設定から参照ライブラリ(以下のjar�
       - \*
       - \*
 
-**[全てのブランクプロジェクト向けのステップ]**
+**[Step for all blank projects]**
 
 ``.classpath``
 
 .. code-block:: xml
 
-    <!-- ### 以下のクラスパスエントリーの削除が必要 ### -->
+    <!-- ### Need to delete following classpath entries ### -->
 
     <!-- omitted -->
 
@@ -1250,7 +1249,7 @@ Eclipse WTPプロジェクトの設定から参照ライブラリ(以下のjar�
 
 .. code-block:: xml
 
-    <!-- ### 以下のクラスパスエントリーの削除が必要 ### -->
+    <!-- ### Need to delete following classpath entries ### -->
 
     <path id="build.classpath">
         <!-- ... -->
@@ -1261,7 +1260,7 @@ Eclipse WTPプロジェクトの設定から参照ライブラリ(以下のjar�
 
 [Step 7]
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-Eclipse WTPプロジェクトの設定に参照ライブラリ(jarファイル以下)を追加してください。
+Add referenced libraries(following jar files) to the settings of Eclipse WTP project.
 
 * ``$YOUR_ECLIPSE_WTP_PROJECT/.classpath``
 * ``$YOUR_ECLIPSE_WTP_PROJECT/build.xml``
@@ -1271,8 +1270,8 @@ Eclipse WTPプロジェクトの設定に参照ライブラリ(jarファイル�
     :header-rows: 1
     :widths: 30 55 5 5 5
 
-    * - ライブラリ名
-      - 追加対象jarファイルのプレフィックス
+    * - Library Name
+      - Prefix jar file
       - Non
       - MB3
       - JPA
@@ -1292,13 +1291,13 @@ Eclipse WTPプロジェクトの設定に参照ライブラリ(jarファイル�
       - \*
       - \*
 
-**[全てのブランクプロジェクト向けのステップ]**
+**[Step for all blank projects]**
 
 ``.classpath``
 
 .. code-block:: xml
 
-    <!-- ### 以下のクラスパスエントリーの追加が必要 ### -->
+    <!-- ### Need to add following classpath entries ### -->
 
     <!-- ... -->
 
@@ -1320,7 +1319,7 @@ Eclipse WTPプロジェクトの設定に参照ライブラリ(jarファイル�
 
 .. code-block:: xml
 
-    <!-- ### 以下のクラスパスエントリーの追加が必要 ### -->
+    <!-- ### Need to add following classpath entries ### -->
 
     <path id="build.classpath">
         <!-- ... -->
