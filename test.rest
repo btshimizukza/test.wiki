@@ -637,7 +637,7 @@ Add the ``org.apache.taglibs:taglibs-standard-jstlel``.
 
 .. code-block:: xml
 
-    <dependency>
+    <dependency> <!-- ### Need to add ### -->
         <groupId>org.apache.taglibs</groupId>
         <artifactId>taglibs-standard-jstlel</artifactId>
         <version>1.2.5</version>
